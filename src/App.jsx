@@ -1,26 +1,22 @@
-import { useEffect, useState } from 'react';
-import { getWeatherByCity$, iconUrl } from './services/weatherService';
+import { useState } from 'react';
+import SearchBar from './components/SearchBar';
+import { ErrorMessage, Loader } from './components/StatusMessage';
+import useWeather from './hooks/useWeather';
+import { iconUrl } from './services/weatherService';
 
-// Stage 2: fetch Toronto's weather once when the page loads.
+// Stage 3: search any city. Fetching moved into the useWeather hook (RxJS).
 export default function App() {
-  const [data, setData] = useState(null);
-  const [error, setError] = useState('');
-
-  // Runs once on mount (empty dependency array).
-  useEffect(() => {
-    const subscription = getWeatherByCity$('Toronto', 'metric').subscribe({
-      next: (result) => setData(result),
-      error: (err) => setError(err.message),
-    });
-    // Cleanup on unmount: cancel the subscription.
-    return () => subscription.unsubscribe();
-  }, []);
+  const [city, setCity] = useState('Toronto');
+  const { data, loading, error } = useWeather({ city, units: 'metric' });
 
   return (
     <div className="app">
       <h1>SkyCast</h1>
-      {error && <p>⚠️ {error}</p>}
-      {!data && !error && <p>Loading…</p>}
+      <SearchBar onSearch={setCity} loading={loading} />
+
+      {error && <ErrorMessage message={error} />}
+      {loading && !data && <Loader />}
+
       {data && (
         <div>
           <h2>
