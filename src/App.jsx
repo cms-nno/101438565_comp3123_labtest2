@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import SearchBar from './components/SearchBar';
+import CurrentWeather from './components/CurrentWeather';
+import WeatherDetails from './components/WeatherDetails';
 import { ErrorMessage, Loader } from './components/StatusMessage';
 import useWeather from './hooks/useWeather';
-import { iconUrl } from './services/weatherService';
 
-// Stage 3: search any city. Fetching moved into the useWeather hook (RxJS).
+// Stage 4: display components that receive the API data through props.
 export default function App() {
   const [city, setCity] = useState('Toronto');
-  const { data, loading, error } = useWeather({ city, units: 'metric' });
+  const units = 'metric';
+  const { data, loading, error } = useWeather({ city, units });
 
   return (
     <div className="app">
@@ -18,14 +20,10 @@ export default function App() {
       {loading && !data && <Loader />}
 
       {data && (
-        <div>
-          <h2>
-            {data.current.name}, {data.current.sys.country}
-          </h2>
-          <img src={iconUrl(data.current.weather[0].icon)} alt={data.current.weather[0].description} />
-          <p>{Math.round(data.current.main.temp)}°C</p>
-          <p>{data.current.weather[0].description}</p>
-        </div>
+        <main>
+          <CurrentWeather data={data.current} units={units} />
+          <WeatherDetails data={data.current} units={units} />
+        </main>
       )}
     </div>
   );
