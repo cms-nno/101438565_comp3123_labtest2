@@ -50,9 +50,20 @@ export default function useWeather(query) {
   }, [query$]);
 
   // Push a new value into the stream whenever the query changes.
+  // The dependencies are the plain values (strings/numbers), not the `query`
+  // object itself: the parent creates a new object on every render, so
+  // depending on it would re-fetch on every render (an infinite loop).
+  const { city, units, coords } = query;
+  const lat = coords?.lat;
+  const lon = coords?.lon;
+
   useEffect(() => {
-    query$.next(query);
-  }, [query, query$]);
+    query$.next({
+      city,
+      units,
+      coords: lat != null && lon != null ? { lat, lon } : undefined,
+    });
+  }, [city, units, lat, lon, query$]);
 
   return { data, loading, error };
 }
