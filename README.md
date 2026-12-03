@@ -44,7 +44,11 @@ and open http://localhost:5173.
 ## Screenshots
 ![Home](screenshots/home.png)
 ![Search](screenshots/search.png)
-![Error](screenshots/error.png)
+![fahrenheit](screenshots/fahrenheit.png)
+![PostMan](screenshots/PostmanGetWeather.png)
+![PostMan](screenshots/PostmanGetForCast.png)
+![Vercel Page](screenshots/Vercel_Deploy.png)
+![Github](screenshots/GitHubRepo.png)
 
 
 ## Notes
